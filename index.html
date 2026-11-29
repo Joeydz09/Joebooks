@@ -2925,11 +2925,15 @@ document.getElementById("clearContinueReading")?.addEventListener("click", () =>
 
     if (clicks >= 5) {
       clicks = 0;
-      window.open(
-        "https://joebooks-admin-panel.jo-dz-jd.workers.dev",
-        "_blank",
-        "noopener,noreferrer"
-      );
+      const adminUrl = "https://joebooks-admin-panel.jo-dz-jd.workers.dev";
+      const telegramApp = window.Telegram && window.Telegram.WebApp;
+
+      if (telegramApp && typeof telegramApp.openLink === "function") {
+        telegramApp.openLink(adminUrl);
+      } else {
+        const opened = window.open(adminUrl, "_blank", "noopener,noreferrer");
+        if (!opened) window.location.assign(adminUrl);
+      }
       return;
     }
 
