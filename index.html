@@ -2908,6 +2908,38 @@ document.getElementById("clearContinueReading")?.addEventListener("click", () =>
 })();
 </script>
 </script>
+<script>
+/* JOEBOOKS_HIDDEN_ADMIN_SHORTCUT */
+(function () {
+  const logo = document.querySelector("a.brand");
+  if (!logo) return;
+
+  let clicks = 0;
+  let resetTimer = null;
+
+  logo.addEventListener("click", function (event) {
+    event.preventDefault();
+
+    clicks++;
+    clearTimeout(resetTimer);
+
+    if (clicks >= 5) {
+      clicks = 0;
+      window.open(
+        "https://joebooks-admin-panel.jo-dz-jd.workers.dev",
+        "_blank",
+        "noopener,noreferrer"
+      );
+      return;
+    }
+
+    resetTimer = setTimeout(function () {
+      clicks = 0;
+    }, 2000);
+  });
+})();
+</script>
+
 </body>
 </html>
 
