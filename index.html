@@ -2539,14 +2539,26 @@ document.getElementById("clearContinueReading")?.addEventListener("click", () =>
         actions.appendChild(readLink);
       }
 
-      const telegramUrl = String(book.telegram_url || "").trim();
-      const downloadUrl = telegramUrl || url;
+      const downloadUrl = url;
       if (downloadUrl) {
         const downloadLink = createElement("a", "open-book download-book", "⬇️ تحميل الكتاب");
-        downloadLink.href = downloadUrl;
+        let directDownloadUrl = downloadUrl;
+        try {
+          const candidate = new URL(downloadUrl);
+          if (
+            candidate.protocol === "https:" &&
+            candidate.hostname === "joebooks-pdf-gateway.jo-dz-jd.workers.dev" &&
+            candidate.pathname.startsWith("/books/") &&
+            candidate.pathname.toLowerCase().endsWith(".pdf")
+          ) {
+            candidate.searchParams.set("download", "1");
+            directDownloadUrl = candidate.href;
+          }
+        } catch {}
+        downloadLink.href = directDownloadUrl;
         downloadLink.target = "_blank";
         downloadLink.rel = "noopener noreferrer";
-        downloadLink.setAttribute("aria-label", telegramUrl ? "فتح منشور تيليجرام للكتاب " + title : "فتح رابط الكتاب " + title);
+        downloadLink.setAttribute("aria-label", "تحميل الكتاب " + title);
         actions.appendChild(downloadLink);
       } else {
         actions.appendChild(createElement("span", "no-link", "لا يتوفر رابط تحميل لهذا الكتاب"));
