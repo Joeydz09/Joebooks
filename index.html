@@ -2561,6 +2561,25 @@ document.getElementById("clearContinueReading")?.addEventListener("click", () =>
         downloadLink.setAttribute("aria-label", "تحميل الكتاب " + title);
         downloadLink.addEventListener("click", function (event) {
           const telegramApp = window.Telegram && window.Telegram.WebApp;
+          if (telegramApp && typeof telegramApp.downloadFile === "function") {
+            event.preventDefault();
+
+            let fileName = title + ".pdf";
+            try {
+              const pathName = new URL(directDownloadUrl).pathname;
+              const lastPart = pathName.split("/").pop();
+              if (lastPart) {
+                fileName = decodeURIComponent(lastPart).replace(/[\\/:*?"<>|]/g, "_");
+              }
+            } catch (_) {}
+
+            telegramApp.downloadFile({
+              url: directDownloadUrl,
+              file_name: fileName
+            });
+            return;
+          }
+
           if (telegramApp && typeof telegramApp.openLink === "function") {
             event.preventDefault();
             telegramApp.openLink(directDownloadUrl);
