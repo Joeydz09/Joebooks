@@ -2559,6 +2559,13 @@ document.getElementById("clearContinueReading")?.addEventListener("click", () =>
         downloadLink.target = "_blank";
         downloadLink.rel = "noopener noreferrer";
         downloadLink.setAttribute("aria-label", "تحميل الكتاب " + title);
+        downloadLink.addEventListener("click", function (event) {
+          const telegramApp = window.Telegram && window.Telegram.WebApp;
+          if (telegramApp && typeof telegramApp.openLink === "function") {
+            event.preventDefault();
+            telegramApp.openLink(directDownloadUrl);
+          }
+        });
         actions.appendChild(downloadLink);
       } else {
         actions.appendChild(createElement("span", "no-link", "لا يتوفر رابط تحميل لهذا الكتاب"));
